@@ -1,0 +1,36 @@
+.demo-banner {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 18px;
+  background: #fff7f2;
+  border-bottom: 1px solid #f1ded4;
+  color: #d9480f;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-align: center;
+}
+
+.demo-banner span {
+  color: #6f625c;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: none;
+}
+
+@media (max-width: 650px) {
+  .demo-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 14px;
+    font-size: 9px;
+  }
+
+  .demo-banner span {
+    font-size: 9px;
+  }
+}

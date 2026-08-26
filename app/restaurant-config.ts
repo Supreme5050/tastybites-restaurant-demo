@@ -1,0 +1,26 @@
+export const restaurantConfig = {
+  name: "TastyBites",
+  tagline: "Good food, good mood",
+  description: "Freshly prepared meals made with love, quality ingredients and familiar flavours.",
+  phoneDisplay: "0812 345 6789",
+  phoneTel: "+2348123456789",
+  whatsappNumber: "2348123456789",
+  email: "hello@tastybites.com",
+  address: "12 Food Street, Yaba, Lagos, Nigeria",
+  currency: "NGN",
+  locale: "en-NG",
+  deliveryEnabled: true,
+  pickupEnabled: true,
+  deliveryFee: 1500,
+  minimumOrder: 0,
+  openingHours: [
+    "Mon–Sat: 8:00AM–10:00PM",
+    "Sunday: 12:00PM–9:00PM",
+  ],
+  hero: {
+    eyebrow: "FRESH • LOCAL • DELICIOUS",
+    title: "Delicious meals,",
+    highlightedTitle: "delivered to you.",
+    subtitle: "Choose your meal, select your portion and send the complete order directly to us on WhatsApp.",
+  },
+} as const;
