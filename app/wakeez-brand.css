@@ -1,0 +1,85 @@
+/* Wakeez Cuisine brand layer */
+:root {
+  --wakeez-red: #ef5a3c;
+  --wakeez-red-dark: #d8462c;
+  --wakeez-navy: #122638;
+  --wakeez-cream: #fff8f3;
+}
+
+/* Override the original orange brand colour with Wakeez's coral-red */
+:root {
+  --orange: var(--wakeez-red);
+  --orange-dark: var(--wakeez-red-dark);
+}
+
+.site-header {
+  background: rgba(18, 38, 56, .97) !important;
+}
+
+.site-footer {
+  background: var(--wakeez-navy) !important;
+}
+
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, .24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+
+.site-footer .brand-logo {
+  width: 50px;
+  height: 50px;
+  flex-basis: 50px;
+}
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(9,22,33,.97) 0%, rgba(9,22,33,.87) 42%, rgba(9,22,33,.28) 70%, rgba(9,22,33,.22) 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/c/c9/A_Nigeria_Jollof_Rice_with_chicken.jpg") center/cover !important;
+}
+
+.hero .eyebrow {
+  color: #ff785c;
+}
+
+.primary-button,
+.pay-online-button {
+  background: var(--wakeez-red) !important;
+}
+
+.primary-button:hover,
+.pay-online-button:hover:not(:disabled) {
+  background: var(--wakeez-red-dark) !important;
+}
+
+.category-row button.active,
+.badge {
+  background: var(--wakeez-red) !important;
+  border-color: var(--wakeez-red) !important;
+}
+
+.price-line strong,
+.grand-total strong,
+.paid-total strong,
+.mini-label,
+.section-heading > span {
+  color: var(--wakeez-red) !important;
+}
+
+.demo-banner {
+  background: #fff4ef !important;
+  border-bottom-color: #f1d7cd !important;
+  color: var(--wakeez-red-dark) !important;
+}
+
+@media (max-width: 700px) {
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+  }
+}

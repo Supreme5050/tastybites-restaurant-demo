@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TastyBites | Fresh meals, delivered",
-  description: "A modern restaurant ordering website with portion selection and WhatsApp ordering.",
+  title: "Wakeez Cuisine | Enjoy the Best Meals",
+  description: "Order from Wakeez Cuisine — choose your meal, select your portion, order on WhatsApp or pay securely online.",
+  icons: { icon: "/images/wakeez/wakeez-round-logo.png" },
 };
 
 export default function RootLayout({

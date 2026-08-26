@@ -1,0 +1,512 @@
+/* =========================================================
+   WAKEEZ CUISINE — MOBILE APP-LIKE EXPERIENCE
+   Desktop stays untouched. These rules apply only on phones.
+   ========================================================= */
+
+.mobile-hero-actions,
+.mobile-menu-tools,
+.mobile-section-title,
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 74px;
+    background: #f8f8f8;
+  }
+
+  /* ---------- Top bar ---------- */
+  .site-header {
+    height: 74px !important;
+    background: rgba(13, 18, 23, .97) !important;
+    padding: 0 14px !important;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .site-header nav,
+  .phone-pill {
+    display: none !important;
+  }
+
+  .brand {
+    gap: 9px !important;
+  }
+
+  .brand-logo {
+    width: 54px !important;
+    height: 54px !important;
+    flex: 0 0 54px !important;
+    border-radius: 14px !important;
+    object-fit: contain !important;
+    background: #fff !important;
+    padding: 2px !important;
+  }
+
+  .brand strong {
+    font-size: 17px !important;
+    color: #fff;
+  }
+
+  .brand small {
+    font-size: 9px !important;
+    color: rgba(255,255,255,.72);
+  }
+
+  .cart-button {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #1f242a !important;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 590px !important;
+    background-position: 62% center !important;
+    border-radius: 0 0 26px 26px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    min-height: 590px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 56px 18px 30px !important;
+    background:
+      linear-gradient(
+        to top,
+        rgba(0,0,0,.96) 0%,
+        rgba(0,0,0,.76) 38%,
+        rgba(0,0,0,.18) 72%,
+        rgba(0,0,0,.08) 100%
+      );
+  }
+
+  .eyebrow {
+    font-size: 10px !important;
+    letter-spacing: .12em !important;
+    color: #ffbf00 !important;
+  }
+
+  .hero h1 {
+    max-width: 95% !important;
+    margin: 10px 0 10px !important;
+    font-size: 46px !important;
+    line-height: .92 !important;
+    letter-spacing: -2.7px !important;
+  }
+
+  .hero h1 span {
+    color: #ffbf00 !important;
+  }
+
+  .hero > .hero-inner > p {
+    max-width: 92% !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    color: rgba(255,255,255,.84) !important;
+  }
+
+  .hero-actions {
+    display: none !important;
+  }
+
+  .mobile-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .mobile-hero-actions a {
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  .mobile-whatsapp-cta {
+    background: #0fb956;
+    color: #fff;
+  }
+
+  .mobile-pay-cta {
+    background: #ffbf00;
+    color: #111;
+  }
+
+  .hero-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin-top: 16px !important;
+  }
+
+  .hero-features article {
+    padding: 9px 6px !important;
+    border-radius: 11px !important;
+  }
+
+  .hero-features b {
+    width: 25px !important;
+    min-width: 25px !important;
+    height: 25px !important;
+    font-size: 10px;
+  }
+
+  .hero-features strong {
+    font-size: 9px !important;
+  }
+
+  .hero-features small {
+    font-size: 7.4px !important;
+  }
+
+  /* ---------- Menu shell ---------- */
+  .menu-section {
+    padding: 18px 12px 70px !important;
+    margin-top: 0 !important;
+    background: #fff;
+  }
+
+  .section-heading {
+    display: none;
+  }
+
+  .mobile-menu-tools {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .mobile-search-box {
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    padding: 0 15px;
+    font-size: 16px;
+    outline: none;
+    background: #fff;
+    box-shadow: 0 6px 22px rgba(0,0,0,.05);
+  }
+
+  .mobile-search-box:focus {
+    border-color: #ffbf00;
+    box-shadow: 0 0 0 3px rgba(255,191,0,.12);
+  }
+
+  .category-row {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 4px 0 10px !important;
+    margin: 0 0 12px !important;
+    gap: 9px !important;
+    scrollbar-width: none;
+  }
+
+  .category-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-row button {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 9px 14px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 800;
+    white-space: nowrap;
+    background: #f5f5f5 !important;
+    border-color: transparent !important;
+  }
+
+  .category-row button.active {
+    background: #ffbf00 !important;
+    color: #101010 !important;
+  }
+
+  .mobile-section-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: 8px 0 13px;
+  }
+
+  .mobile-section-title div strong {
+    display: block;
+    font-size: 23px;
+    line-height: 1;
+    letter-spacing: -.8px;
+  }
+
+  .mobile-section-title div span {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 11px;
+  }
+
+  .mobile-section-title > span {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* ---------- Food cards ---------- */
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+
+  .food-card {
+    display: block !important;
+    min-height: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,.08) !important;
+    border: 1px solid #ececec !important;
+  }
+
+  .food-image-wrap {
+    height: 145px !important;
+    min-height: 145px !important;
+  }
+
+  .food-image-wrap img {
+    height: 145px !important;
+    min-height: 145px !important;
+    object-fit: cover !important;
+  }
+
+  .food-card-body {
+    padding: 11px !important;
+  }
+
+  .food-card-body h3 {
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+  }
+
+  .food-card-body p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 31px !important;
+    margin: 5px 0 8px !important;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+
+  .price-line {
+    margin-bottom: 8px !important;
+  }
+
+  .price-line small {
+    font-size: 8px;
+  }
+
+  .price-line strong {
+    font-size: 15px !important;
+    color: #ef3e38 !important;
+  }
+
+  .food-card-body > button {
+    min-height: 38px;
+    padding: 8px 7px !important;
+    border-radius: 9px !important;
+    background: #ffbf00 !important;
+    border: 0 !important;
+    color: #111 !important;
+    font-size: 10.5px !important;
+  }
+
+  .badge,
+  .sold-out-badge {
+    left: 8px !important;
+    top: 8px !important;
+    padding: 5px 7px !important;
+    font-size: 7px !important;
+  }
+
+  /* ---------- Lower sections ---------- */
+  .trust-section {
+    margin: 0 12px 48px !important;
+    border-radius: 20px !important;
+  }
+
+  .reviews-section {
+    padding-inline: 12px !important;
+  }
+
+  .site-footer {
+    padding-bottom: 90px !important;
+  }
+
+  /* ---------- Cart / portion sheets ---------- */
+  .portion-modal {
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    grid-template-columns: 1fr !important;
+    border-radius: 24px 24px 0 0 !important;
+    max-height: 92dvh !important;
+  }
+
+  .portion-modal > img {
+    height: 200px !important;
+    min-height: 200px !important;
+  }
+
+  .portion-content {
+    padding: 18px 15px 24px !important;
+  }
+
+  .portion-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .cart-drawer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  .drawer-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(12px);
+  }
+
+  .customer-form input,
+  .customer-form textarea {
+    font-size: 16px !important;
+  }
+
+  .checkout-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 8;
+    background: #fff;
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Bottom app navigation ---------- */
+  .floating-whatsapp {
+    display: none !important;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding: 7px 8px env(safe-area-inset-bottom);
+    background: rgba(255,255,255,.98);
+    border-top: 1px solid #e9e9e9;
+    box-shadow: 0 -8px 28px rgba(0,0,0,.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    border: 0;
+    background: transparent;
+    color: #202020;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .mobile-bottom-nav b {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .mobile-bottom-nav .mobile-nav-home {
+    color: #d89e00;
+  }
+
+  .mobile-nav-cart {
+    position: relative;
+  }
+
+  .mobile-nav-count {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 23px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: #ef3e38;
+    color: #fff;
+    font-size: 8px;
+  }
+
+  /* ---------- Payment success ---------- */
+  .payment-page {
+    padding: 14px 9px 88px !important;
+  }
+
+  .payment-card {
+    border-radius: 20px !important;
+  }
+
+  .paid-summary {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero h1 {
+    font-size: 41px !important;
+  }
+
+  .mobile-hero-actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .menu-grid {
+    gap: 8px !important;
+  }
+
+  .food-image-wrap,
+  .food-image-wrap img {
+    height: 125px !important;
+    min-height: 125px !important;
+  }
+
+  .food-card-body {
+    padding: 9px !important;
+  }
+}

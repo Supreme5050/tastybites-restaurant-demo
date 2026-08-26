@@ -5,6 +5,8 @@ import { menuCategories, menuItems, type MenuItem, type PortionOption } from "./
 import { restaurantConfig as restaurant } from "./restaurant-config";
 import "./phase3.css";
 import "./final-demo.css";
+import "./wakeez-brand.css";
+import "./wakeez-mobile-app.css";
 
 type CartItem = {
   key: string;
@@ -41,6 +43,7 @@ function createOrderReference() {
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
   const [selectedPortion, setSelectedPortion] = useState<PortionOption | null>(null);
   const [portionQuantity, setPortionQuantity] = useState(1);
@@ -64,13 +67,23 @@ export default function Home() {
     fulfilment: defaultFulfilment,
   });
 
-  const visibleItems = useMemo(
-    () =>
+  const visibleItems = useMemo(() => {
+    const categoryItems =
       activeCategory === "All"
         ? menuItems
-        : menuItems.filter((item) => item.category === activeCategory),
-    [activeCategory]
-  );
+        : menuItems.filter((item) => item.category === activeCategory);
+
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) return categoryItems;
+
+    return categoryItems.filter(
+      (item) =>
+        item.name.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query)
+    );
+  }, [activeCategory, searchQuery]);
 
   const subtotal = useMemo(
     () => cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
@@ -262,7 +275,7 @@ export default function Home() {
       <div className="demo-banner">INTERACTIVE RESTAURANT ORDERING DEMO <span>Menu · Portions · WhatsApp · Online Payment</span></div>
       <header className="site-header">
         <a href="#home" className="brand" aria-label={`${restaurant.name} home`}>
-          <span className="brand-mark">♨</span>
+          <img className="brand-logo" src="/images/wakeez/wakeez-round-logo.png" alt="Wakeez Cuisine logo" />
           <span>
             <strong>{restaurant.name}</strong>
             <small>{restaurant.tagline}</small>
@@ -316,6 +329,20 @@ export default function Home() {
             </a>
           </div>
 
+          <div className="mobile-hero-actions">
+            <a
+              className="mobile-whatsapp-cta"
+              href={`https://wa.me/${restaurant.whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Order on WhatsApp
+            </a>
+            <a className="mobile-pay-cta" href="#menu">
+              Order & Pay Online
+            </a>
+          </div>
+
           <div className="hero-features">
             <article>
               <b>⚡</b>
@@ -349,6 +376,17 @@ export default function Home() {
           <p>Choose your meal, select how you want it served, and we’ll handle the rest.</p>
         </div>
 
+        <div className="mobile-menu-tools">
+          <input
+            className="mobile-search-box"
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search for meals... e.g. Jollof, Egusi"
+            aria-label="Search menu"
+          />
+        </div>
+
         <div className="category-row" aria-label="Menu categories">
           {menuCategories.map((category) => (
             <button
@@ -359,6 +397,14 @@ export default function Home() {
               {category}
             </button>
           ))}
+        </div>
+
+        <div className="mobile-section-title">
+          <div>
+            <strong>Popular Picks</strong>
+            <span>Choose your favourite meal</span>
+          </div>
+          <span>{visibleItems.length} meals</span>
         </div>
 
         <div className="menu-grid">
@@ -455,7 +501,7 @@ export default function Home() {
       <footer id="contact" className="site-footer">
         <div className="footer-brand">
           <a href="#home" className="brand">
-            <span className="brand-mark">♨</span>
+            <img className="brand-logo" src="/images/wakeez/wakeez-round-logo.png" alt="Wakeez Cuisine logo" />
             <span>
               <strong>{restaurant.name}</strong>
               <small>{restaurant.tagline}</small>
@@ -474,8 +520,8 @@ export default function Home() {
         <div>
           <h4>Contact</h4>
           <p>{restaurant.phoneDisplay}</p>
-          <p>{restaurant.email}</p>
-          <p>{restaurant.address}</p>
+          {restaurant.email && <p>{restaurant.email}</p>}
+          {restaurant.address && <p>{restaurant.address}</p>}
         </div>
 
         <div>
@@ -766,6 +812,31 @@ export default function Home() {
           </aside>
         </>
       )}
-    </main>
+    
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        <a className="mobile-nav-home" href="#home">
+          <b>⌂</b>
+          <span>Home</span>
+        </a>
+        <a href="#menu">
+          <b>♨</b>
+          <span>Menu</span>
+        </a>
+        <button className="mobile-nav-cart" onClick={() => setCartOpen(true)}>
+          <b>🛒</b>
+          {cartCount > 0 && <i className="mobile-nav-count">{cartCount}</i>}
+          <span>Cart</span>
+        </button>
+        <a
+          href={`https://wa.me/${restaurant.whatsappNumber}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <b>◉</b>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+
+      </main>
   );
 }

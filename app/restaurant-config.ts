@@ -1,26 +1,33 @@
 export const restaurantConfig = {
-  name: "TastyBites",
-  tagline: "Good food, good mood",
-  description: "Freshly prepared meals made with love, quality ingredients and familiar flavours.",
-  phoneDisplay: "0812 345 6789",
-  phoneTel: "+2348123456789",
-  whatsappNumber: "2348123456789",
-  email: "hello@tastybites.com",
-  address: "12 Food Street, Yaba, Lagos, Nigeria",
+  name: "Wakeez Cuisine",
+  tagline: "Enjoy the Best Meals",
+  description:
+    "Wakeez Cuisine brings together satisfying Nigerian favourites with a simple, convenient ordering experience.",
+  phoneDisplay: "0706 375 0200",
+  phoneTel: "+2347063750200",
+  whatsappNumber: "2347063750200",
+  email: "",
+  address: "",
+
   currency: "NGN",
   locale: "en-NG",
+
   deliveryEnabled: true,
   pickupEnabled: true,
   deliveryFee: 1500,
   minimumOrder: 0,
+
   openingHours: [
-    "Mon–Sat: 8:00AM–10:00PM",
-    "Sunday: 12:00PM–9:00PM",
+    "Opening hours available on WhatsApp",
   ],
+
   hero: {
-    eyebrow: "FRESH • LOCAL • DELICIOUS",
-    title: "Delicious meals,",
-    highlightedTitle: "delivered to you.",
-    subtitle: "Choose your meal, select your portion and send the complete order directly to us on WhatsApp.",
+    eyebrow: "WELCOME TO WAKEEZ CUISINE",
+    title: "Enjoy the best meals,",
+    highlightedTitle: "made for your cravings.",
+    subtitle:
+      "Choose your favourite meal, select your portion, and order directly on WhatsApp or pay securely online.",
   },
 } as const;
+
+export type RestaurantConfig = typeof restaurantConfig;

@@ -249,3 +249,5 @@ img { display: block; width: 100%; }
   .modal-bottom { flex-direction: column; }
   .quantity-box { justify-content: center; }
 }
+
+/* Wakeez logo handled in wakeez-brand.css */
